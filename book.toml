@@ -9,6 +9,8 @@ edition = "2024"
 [output.html]
 default-theme = "light"
 preferred-dark-theme = "ayu"
+additional-css = ["theme/wide.css"]
+additional-js = ["theme/rustc-output.js"]
 
 [output.html.playground]
 editable = true

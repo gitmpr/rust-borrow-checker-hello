@@ -38,3 +38,11 @@ python3 scripts/check_error_codes.py # compile_fail blocks fail with the stated 
 
 Stable rustdoc ignores the error code in `compile_fail,E0502`, which is why the
 second check exists.
+
+## Theme tweaks
+
+- `theme/wide.css` widens the text column (mdBook defaults to 750px).
+- `theme/rustc-output.js` colors compiler errors in the Run output the way rustc does
+  in a terminal, and links error codes to their documentation. The Playground API only
+  returns plain text ([rust-playground#900](https://github.com/rust-lang/rust-playground/issues/900)),
+  so the colors are recreated client side.

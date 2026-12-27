@@ -1,0 +1,41 @@
+/* Widen the text column. mdBook caps it at 750px by default. */
+:root {
+    --content-max-width: 1100px;
+}
+
+/* Playground output: keep rustc's column alignment, scroll instead of wrapping. */
+pre > code.result {
+    display: block;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+/* rustc terminal colors, bright variants for dark themes. */
+:root {
+    --rustc-error: #ff6b6b;
+    --rustc-warning: #ffd166;
+    --rustc-note: #6bdb8f;
+    --rustc-help: #5fd7ff;
+    --rustc-gutter: #6c9eff;
+    --rustc-suggest: #6bdb8f;
+}
+
+/* Darker variants for light themes. */
+html.light,
+html.rust {
+    --rustc-error: #c4161c;
+    --rustc-warning: #9a6700;
+    --rustc-note: #1a7f37;
+    --rustc-help: #0969a8;
+    --rustc-gutter: #2457c5;
+    --rustc-suggest: #1a7f37;
+}
+
+.rustc-error { color: var(--rustc-error); font-weight: bold; }
+.rustc-warning { color: var(--rustc-warning); font-weight: bold; }
+.rustc-note { color: var(--rustc-note); font-weight: bold; }
+.rustc-help { color: var(--rustc-help); font-weight: bold; }
+.rustc-gutter { color: var(--rustc-gutter); font-weight: bold; }
+.rustc-suggest { color: var(--rustc-suggest); font-weight: bold; }
+.rustc-title { font-weight: bold; }
+.rustc-cargo { color: var(--rustc-note); font-weight: bold; }
