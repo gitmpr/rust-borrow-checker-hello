@@ -23,7 +23,8 @@ pre > code.result {
 /* Darker variants for light themes. */
 html.light,
 html.rust,
-html.latte {
+html.latte,
+html.rosepinedawn {
     --rustc-error: #c4161c;
     --rustc-warning: #9a6700;
     --rustc-note: #1a7f37;

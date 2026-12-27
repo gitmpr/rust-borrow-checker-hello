@@ -1,5 +1,7 @@
 # rust-borrow-checker-hello
 
+Read it online: https://gitmpr.github.io/rust-borrow-checker-hello/
+
 An interactive book for learning the Rust borrow checker, built with
 [mdBook](https://rust-lang.github.io/mdBook/). Every code block in the book is
 editable in the browser and has a Run button that compiles it on the official Rust
@@ -67,7 +69,7 @@ fails the build.
   change highlights and a diff panel; the `diff` button in the top bar toggles each.
 - `theme/tooltips.js` / `theme/tooltips.css` turn `<abbr title="...">` into styled
   tooltips that also work on tap and with the keyboard.
-- Extra color themes (Catppuccin Latte/Frappe/Macchiato/Mocha, Rose Pine, Tokyo Night, Synthwave):
+- Extra color themes (Catppuccin Latte/Frappe/Macchiato/Mocha, Rose Pine, Rose Pine Dawn, Tokyo Night, Synthwave):
   `theme/index.hbs` is a copy of mdBook's page template with the extra menu entries
   (mdBook has no config option for this yet,
   [mdBook#2594](https://github.com/rust-lang/mdBook/pull/2594)); regenerate it with
@@ -76,3 +78,8 @@ fails the build.
   `theme/palettes.css` holds Rose Pine and Tokyo Night plus code colors for all six,
   and `theme/code-colors.css` applies those to the code editor.
   `theme/synthwave.css` is a neon theme designed for this book.
+
+## Publishing
+
+`.github/workflows/pages.yml` runs the checks, builds the book with the same
+`nix develop` toolchain, and deploys it to GitHub Pages on every push to `main`.

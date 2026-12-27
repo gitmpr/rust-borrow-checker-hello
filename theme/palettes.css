@@ -1,4 +1,4 @@
-/* Page colors for Rose Pine and Tokyo Night (Catppuccin comes from catppuccin.css),
+/* Page colors for Rose Pine, Rose Pine Dawn and Tokyo Night (Catppuccin comes from catppuccin.css),
    and the code colors for all added themes, used by code-colors.css.
    Palettes: https://rosepinetheme.com/palette and folke/tokyonight.nvim (night). */
 
@@ -56,6 +56,62 @@ html.rosepine {
     --code-attribute: #c4a7e7;
     --code-operator: #908caa;
     --code-self: #eb6f92;
+}
+
+html.rosepinedawn {
+    --bg: #faf4ed;
+    --fg: #575279;
+    --sidebar-bg: #fffaf3;
+    --sidebar-fg: #575279;
+    --sidebar-non-existant: #9893a5;
+    --sidebar-active: #d7827e;
+    --sidebar-spacer: #f2e9e1;
+    --scrollbar: #9893a5;
+    --icons: #9893a5;
+    --icons-hover: #797593;
+    --links: #907aa9;
+    --inline-code-color: #b4637a;
+    --theme-popup-bg: #fffaf3;
+    --theme-popup-border: #dfdad9;
+    --theme-hover: #f2e9e1;
+    --quote-bg: #fffaf3;
+    --quote-border: #f2e9e1;
+    --table-border-color: #f2e9e1;
+    --table-header-bg: #fffaf3;
+    --table-alternate-bg: #fffaf3;
+    --searchbar-border-color: #dfdad9;
+    --searchbar-bg: #fffaf3;
+    --searchbar-fg: #575279;
+    --searchbar-shadow-color: #cecacd;
+    --searchresults-header-fg: #575279;
+    --searchresults-border-color: #dfdad9;
+    --searchresults-li-bg: #faf4ed;
+    --sidebar-header-border-color: #907aa9;
+    --search-mark-bg: #ea9d34;
+    --warning-border: #ea9d34;
+    --color-scheme: light;
+    --copy-button-filter: invert(35%);
+    --copy-button-filter-hover: invert(20%);
+    --blockquote-note-color: #56949f;
+    --blockquote-tip-color: #286983;
+    --blockquote-important-color: #907aa9;
+    --blockquote-warning-color: #ea9d34;
+    --blockquote-caution-color: #b4637a;
+
+    --code-bg: #f2e9e1;
+    --code-fg: #575279;
+    --code-gutter-fg: #9893a5;
+    --code-selection: #dfdad9;
+    --code-keyword: #286983;
+    --code-string: #ea9d34;
+    --code-comment: #9893a5;
+    --code-number: #ea9d34;
+    --code-function: #d7827e;
+    --code-type: #56949f;
+    --code-macro: #907aa9;
+    --code-attribute: #907aa9;
+    --code-operator: #797593;
+    --code-self: #b4637a;
 }
 
 html.tokyonight {

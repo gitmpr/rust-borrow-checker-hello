@@ -7,8 +7,9 @@ src = "src"
 edition = "2024"
 
 [output.html]
-default-theme = "light"
-preferred-dark-theme = "tokyonight"
+default-theme = "rosepinedawn"
+preferred-dark-theme = "rosepine"
+site-url = "/rust-borrow-checker-hello/"
 additional-css = ["theme/wide.css", "theme/fixes.css", "theme/tooltips.css", "theme/catppuccin.css", "theme/palettes.css", "theme/code-colors.css", "theme/theme-picker.css", "theme/synthwave.css"]
 additional-js = ["theme/rustc-output.js", "theme/fixes.js", "theme/tooltips.js"]
 
