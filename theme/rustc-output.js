@@ -127,13 +127,15 @@
     function render(block) {
         // mdBook assigns `innerText`, which stores newlines as <br> elements.
         // `textContent` drops those, so read back through `innerText`.
+        // Skip blocks we already colored. Decide this from the DOM, not from the
+        // text: mdBook writes the same output back as plain text when a tab is
+        // revisited, and that must be colored again.
+        if (block.querySelector("[class^='rustc-']")) return;
         const text = block.innerText ?? block.textContent;
-        if (block.dataset.rustcRendered === text) return;
         if (!/^(error|warning)(\[E\d{4}\])?:/m.test(text)) return;
         const state = { runs: [], span: null };
         const html = text.split("\n").map((l) => colorLine(escapeHtml(l), state)).join("\n");
         block.innerHTML = linkErrorCodes(html);
-        block.dataset.rustcRendered = text;
         block.scrollLeft = 0;
     }
 

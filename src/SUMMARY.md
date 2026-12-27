@@ -1,5 +1,6 @@
 # Summary
 
+[Introduction](introduction.md)
 [How to use this playbook](intro.md)
 
 - [Ownership and moves](01_ownership.md)
