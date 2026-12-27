@@ -1,55 +1,40 @@
 # rust-borrow-checker-hello
 
-A small, hands-on playground for learning the Rust borrow checker. Every lesson
-compiles and runs as-is, and contains `TRY THIS` comments: uncomment a line,
-rebuild, and read the compiler error. The expected error code is written next
-to each one, so you can look it up with `rustc --explain E0502`.
+An interactive playbook for learning the Rust borrow checker, built with
+[mdBook](https://rust-lang.github.io/mdBook/). Every code block in the book is
+editable in the browser and has a Run button that compiles it on the official Rust
+Playground, so you can read, run, break, and fix code without leaving the page.
 
-## Setup
+Each chapter shows a working program, then one or more "Break it" blocks that
+fail with a specific compiler error, then a "Fix it" challenge.
 
-No system-wide Rust install needed:
-
-```sh
-nix develop        # or: direnv allow
-```
-
-## Lessons
-
-| Example | Topic |
-|---------|-------|
-| `01_ownership_move` | One owner per value, moves vs `Copy`, `clone()` |
-| `02_shared_borrows` | `&T`: many readers at once |
-| `03_mutable_borrows` | `&mut T` and the core rule: aliasing XOR mutation |
-| `04_nll_borrow_scopes` | A borrow ends at its last use (non-lexical lifetimes) |
-| `05_lifetimes_functions` | `'a` in signatures, elision, dangling references |
-| `06_lifetimes_structs` | Structs that hold references, and when to own instead |
-| `07_classic_fights` | Iterating while mutating, `split_at_mut`, two-phase borrows, closures, threads |
+## Usage
 
 ```sh
-cargo run --example 01_ownership_move
+nix develop          # or: direnv allow
+mdbook serve --open  # http://localhost:3000, reloads when you edit src/*.md
 ```
 
-## Compiler-verified failures
+The Run button needs internet access: code is sent to play.rust-lang.org.
 
-`src/lib.rs` holds the broken snippets as `compile_fail` doctests. `cargo test`
-passes only if each one is still rejected with the stated error code. Edit one
-until it compiles and its test turns red: that means you fixed it.
+## Chapters
+
+1. Ownership and moves
+2. Shared borrows (`&T`)
+3. Mutable borrows (`&mut T`): aliasing XOR mutation
+4. A borrow ends at its last use (non-lexical lifetimes)
+5. Lifetimes in functions
+6. Lifetimes in structs
+7. Classic fights: iterating while mutating, `split_at_mut`, two-phase borrows, closures, threads
+
+Plus a cheat sheet of the rules and error codes.
+
+## Verifying the book
 
 ```sh
-cargo test --doc
+mdbook test                          # working blocks compile, compile_fail blocks fail
+python3 scripts/check_error_codes.py # compile_fail blocks fail with the stated error code
 ```
 
-## The rules in one place
-
-1. Each value has exactly one owner. When the owner goes out of scope, the value is dropped.
-2. Assigning or passing a non-`Copy` value moves it; the old name can no longer be used.
-3. At any moment you may have either many `&T` or one `&mut T` to a value, never both.
-4. A borrow lasts until its last use, not until the end of the block.
-5. A reference can never outlive the value it points to. Lifetimes are names for that constraint, not a way to extend it.
-
-## Useful commands
-
-```sh
-rustc --explain E0499    # full explanation of any error code
-cargo clippy --all-targets
-```
+Stable rustdoc ignores the error code in `compile_fail,E0502`, which is why the
+second check exists.

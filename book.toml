@@ -1,0 +1,17 @@
+[book]
+title = "Borrow Checker Playbook"
+language = "en"
+src = "src"
+
+[rust]
+edition = "2024"
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "ayu"
+
+[output.html.playground]
+editable = true
+copyable = true
+line-numbers = true
+runnable = true
