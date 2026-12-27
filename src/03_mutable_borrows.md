@@ -6,8 +6,9 @@ This is **the** rule of the borrow checker. At any point, a value can have eithe
 - exactly one mutable borrow (`&mut T`),
 
 but never both at the same time. A short way to remember it:
-**<abbr title="Aliasing means several references point at the same value. Mutation means changing it. Rust allows either one at a time, never both, which rules out whole classes of bugs.">aliasing XOR mutation</abbr>**.
-You can share, or you can change, but not both at once.
+**aliasing XOR mutation**.
+Aliasing means several references point at the same value; mutation means changing
+it. You can share, or you can change, but not both at once.
 
 ```rust,editable
 fn append_world(s: &mut String) {

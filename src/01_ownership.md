@@ -1,20 +1,15 @@
 # Ownership and moves
 
-Every value in Rust has exactly **one
-<abbr title="The variable responsible for a value. Only the owner can give it away, and when the owner goes out of scope the value is freed.">owner</abbr>**.
-When the owner goes out of scope, the value is
-<abbr title="Dropping runs the value's cleanup code and frees its memory. Rust inserts this automatically at the end of the owner's scope; there is no garbage collector and no manual free.">dropped</abbr>
-(its memory is freed).
+Every value in Rust has exactly **one owner**. When the owner goes out of scope, the
+value is **dropped** (its memory is freed).
 
-<abbr title="Writing let b = a; binds the value to a new name. For types that own heap memory this is a move: a becomes unusable.">Assigning</abbr>
-or <abbr title="Calling f(a) hands the value to the function's parameter. For types that own heap memory this is also a move: the caller can no longer use a.">passing</abbr>
-a value that owns <abbr title="Memory allocated at runtime, whose size can grow or shrink, such as the text of a String. The variable itself (on the stack) only holds a pointer, a length and a capacity.">heap</abbr>
-memory (`String`, `Vec`, `Box`)
-**<abbr title="A move transfers ownership. Only the small pointer/length/capacity part is copied; the heap data stays where it is. The old name is then invalid, so the data is never freed twice.">moves</abbr>**
-it. After a move, the old name is dead. Small, plain types such as integers, `bool`
-and `char` implement
-<abbr title="A marker trait for types that are safe to duplicate bit for bit, such as integers, bool, char, and tuples of those. Assigning or passing them copies instead of moving, so the original stays usable.">Copy</abbr>,
-so they are duplicated instead of moved.
+<abbr title="For example let b = a; which binds the value to a new name.">Assigning</abbr>
+or <abbr title="For example calling shout(a), which hands the value to the function's parameter.">passing</abbr>
+a value that owns <abbr title="Memory allocated at runtime whose size can change, such as the text of a String. The variable itself lives on the stack and holds a pointer to it, plus a length and capacity.">heap</abbr>
+memory (`String`, `Vec`, `Box`) **moves** it: only the small pointer part is copied,
+the heap data stays where it is, and the old name is dead. That way the data can never
+be freed twice. Small, plain types such as integers, `bool` and `char` implement
+`Copy`, so they are duplicated instead of moved.
 
 ```rust,editable
 fn main() {

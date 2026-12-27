@@ -2,7 +2,7 @@
 
 A borrow lives from where it is created to where it is **last used**, not to the end
 of the block. This is called
-<abbr title="Non-lexical lifetimes, added in Rust 2018. Before NLL, a borrow lasted until the end of the enclosing block, which rejected a lot of correct code.">non-lexical lifetimes</abbr>
+<abbr title="Added in Rust 2018. Before that, a borrow lasted until the end of the enclosing block, which rejected a lot of correct code.">non-lexical lifetimes</abbr>
 (NLL), and it is why a lot of code that looks like it overlaps borrows still compiles.
 
 ```rust,editable
@@ -51,7 +51,7 @@ fn main() {
 ```
 
 This isn't just pedantry. `push` may need more room and
-<abbr title="Allocate a bigger buffer, copy the elements over, and free the old one. Any reference into the old buffer would now point at freed memory.">reallocate</abbr>
+reallocate
 the vector's buffer to a new address, which would leave `first` pointing at freed
 memory. In C++ this exact bug is called
 <abbr title="Using an iterator, pointer or reference into a container after an operation (like push_back) that may have moved the container's elements.">iterator invalidation</abbr>.

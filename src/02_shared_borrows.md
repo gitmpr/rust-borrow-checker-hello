@@ -1,8 +1,9 @@
 # Shared borrows (`&T`)
 
-A <abbr title="A pointer to a value that is guaranteed valid: the compiler checks it can never outlive the value or dangle.">reference</abbr>
+A <abbr title="Like a pointer in C, but the compiler guarantees it is never null and never outlives the value it points to.">reference</abbr>
 lets you **use** a value without **owning** it. Creating one is called
-<abbr title="Taking a reference with &x or &mut x. The owner keeps ownership; the borrow just has to end before the owner moves or drops the value.">borrowing</abbr>.
+**borrowing**: the owner keeps ownership, and the borrow has to end before the owner
+moves or drops the value.
 A shared reference `&T` is read-only, so you can have as many of them at once as you
 like: nobody can change the value out from under the others.
 

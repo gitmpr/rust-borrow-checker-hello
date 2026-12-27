@@ -101,7 +101,7 @@ fn main() {
 ## Surprise: this one compiles
 
 `v.push(...)` needs `&mut v`, yet the argument reads `v`. It still compiles thanks to
-<abbr title="A mutable borrow for a method call is first reserved, and only activated once the arguments have been evaluated, so the arguments may still read the value.">two-phase borrows</abbr>:
+**two-phase borrows**:
 the arguments are evaluated before the mutable borrow becomes active.
 
 ```rust,editable

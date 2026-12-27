@@ -1,13 +1,13 @@
 # Lifetimes in functions
 
-A <abbr title="The region of code during which a reference is valid. Lifetimes are checked at compile time and cost nothing at runtime.">lifetime</abbr>
+A **lifetime**
 (written `'a`) is a name for "how long a borrow is valid". Writing one never makes data
 live longer. It only describes how the inputs and outputs of a function relate, so the
 compiler can check every caller.
 
 When a function takes exactly one reference and returns a reference, Rust assumes the
 output borrows from that input. That's called
-<abbr title="Rules that let you leave out lifetime annotations in common cases. With one reference input, the output gets its lifetime. With a &self method, the output gets the lifetime of self.">lifetime elision</abbr>,
+<abbr title="The rules for leaving out lifetime annotations. Besides the one-input rule above: in a method taking &self, a returned reference is assumed to borrow from self.">lifetime elision</abbr>,
 and it's why you rarely write lifetimes:
 
 ```rust,editable
