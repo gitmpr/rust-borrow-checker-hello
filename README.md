@@ -67,3 +67,11 @@ fails the build.
   change highlights and a diff panel; the `diff` button in the top bar toggles each.
 - `theme/tooltips.js` / `theme/tooltips.css` turn `<abbr title="...">` into styled
   tooltips that also work on tap and with the keyboard.
+- Extra color themes (Catppuccin Latte/Frappe/Macchiato/Mocha, Rose Pine, Tokyo Night):
+  `theme/index.hbs` is a copy of mdBook's page template with the extra menu entries
+  (mdBook has no config option for this yet,
+  [mdBook#2594](https://github.com/rust-lang/mdBook/pull/2594)); regenerate it with
+  `mdbook init --theme` after upgrading mdBook. `theme/catppuccin.css` is the vendored
+  [catppuccin/mdBook](https://github.com/catppuccin/mdBook) v4.0.0 stylesheet (MIT),
+  `theme/palettes.css` holds Rose Pine and Tokyo Night plus code colors for all six,
+  and `theme/code-colors.css` applies those to the code editor.

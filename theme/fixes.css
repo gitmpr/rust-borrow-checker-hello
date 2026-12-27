@@ -10,7 +10,8 @@
 }
 
 html.light,
-html.rust {
+html.rust,
+html.latte {
     --fix-add-line: rgba(26, 127, 55, 0.12);
     --fix-add-chars: rgba(26, 127, 55, 0.3);
     --fix-add-edge: #1a7f37;

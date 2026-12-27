@@ -1,0 +1,185 @@
+/* Page colors for Rose Pine and Tokyo Night (Catppuccin comes from catppuccin.css),
+   and the code colors for all added themes, used by code-colors.css.
+   Palettes: https://rosepinetheme.com/palette and folke/tokyonight.nvim (night). */
+
+html.rosepine {
+    --bg: #191724;
+    --fg: #e0def4;
+    --sidebar-bg: #1f1d2e;
+    --sidebar-fg: #e0def4;
+    --sidebar-non-existant: #6e6a86;
+    --sidebar-active: #ebbcba;
+    --sidebar-spacer: #26233a;
+    --scrollbar: #6e6a86;
+    --icons: #6e6a86;
+    --icons-hover: #908caa;
+    --links: #c4a7e7;
+    --inline-code-color: #ebbcba;
+    --theme-popup-bg: #1f1d2e;
+    --theme-popup-border: #403d52;
+    --theme-hover: #26233a;
+    --quote-bg: #1f1d2e;
+    --quote-border: #26233a;
+    --table-border-color: #26233a;
+    --table-header-bg: #1f1d2e;
+    --table-alternate-bg: #1f1d2e;
+    --searchbar-border-color: #403d52;
+    --searchbar-bg: #1f1d2e;
+    --searchbar-fg: #e0def4;
+    --searchbar-shadow-color: #000000;
+    --searchresults-header-fg: #e0def4;
+    --searchresults-border-color: #403d52;
+    --searchresults-li-bg: #191724;
+    --sidebar-header-border-color: #c4a7e7;
+    --search-mark-bg: #f6c177;
+    --warning-border: #f6c177;
+    --color-scheme: dark;
+    --copy-button-filter: invert(80%);
+    --copy-button-filter-hover: invert(90%);
+    --blockquote-note-color: #9ccfd8;
+    --blockquote-tip-color: #31748f;
+    --blockquote-important-color: #c4a7e7;
+    --blockquote-warning-color: #f6c177;
+    --blockquote-caution-color: #eb6f92;
+
+    --code-bg: #1f1d2e;
+    --code-fg: #e0def4;
+    --code-gutter-fg: #6e6a86;
+    --code-selection: #403d52;
+    --code-keyword: #31748f;
+    --code-string: #f6c177;
+    --code-comment: #6e6a86;
+    --code-number: #f6c177;
+    --code-function: #ebbcba;
+    --code-type: #9ccfd8;
+    --code-macro: #c4a7e7;
+    --code-attribute: #c4a7e7;
+    --code-operator: #908caa;
+    --code-self: #eb6f92;
+}
+
+html.tokyonight {
+    --bg: #1a1b26;
+    --fg: #c0caf5;
+    --sidebar-bg: #16161e;
+    --sidebar-fg: #a9b1d6;
+    --sidebar-non-existant: #565f89;
+    --sidebar-active: #7aa2f7;
+    --sidebar-spacer: #292e42;
+    --scrollbar: #414868;
+    --icons: #565f89;
+    --icons-hover: #a9b1d6;
+    --links: #7aa2f7;
+    --inline-code-color: #7dcfff;
+    --theme-popup-bg: #16161e;
+    --theme-popup-border: #292e42;
+    --theme-hover: #292e42;
+    --quote-bg: #16161e;
+    --quote-border: #292e42;
+    --table-border-color: #292e42;
+    --table-header-bg: #16161e;
+    --table-alternate-bg: #1e2030;
+    --searchbar-border-color: #292e42;
+    --searchbar-bg: #16161e;
+    --searchbar-fg: #c0caf5;
+    --searchbar-shadow-color: #000000;
+    --searchresults-header-fg: #c0caf5;
+    --searchresults-border-color: #292e42;
+    --searchresults-li-bg: #1a1b26;
+    --sidebar-header-border-color: #bb9af7;
+    --search-mark-bg: #e0af68;
+    --warning-border: #e0af68;
+    --color-scheme: dark;
+    --copy-button-filter: invert(80%);
+    --copy-button-filter-hover: invert(90%);
+    --blockquote-note-color: #7aa2f7;
+    --blockquote-tip-color: #9ece6a;
+    --blockquote-important-color: #bb9af7;
+    --blockquote-warning-color: #e0af68;
+    --blockquote-caution-color: #f7768e;
+
+    --code-bg: #16161e;
+    --code-fg: #c0caf5;
+    --code-gutter-fg: #565f89;
+    --code-selection: #283457;
+    --code-keyword: #bb9af7;
+    --code-string: #9ece6a;
+    --code-comment: #565f89;
+    --code-number: #ff9e64;
+    --code-function: #7aa2f7;
+    --code-type: #2ac3de;
+    --code-macro: #7dcfff;
+    --code-attribute: #e0af68;
+    --code-operator: #89ddff;
+    --code-self: #f7768e;
+}
+
+/* Catppuccin code colors, taken from catppuccin.css's highlight.js rules so the
+   editable (Ace) blocks match the read-only ones. */
+html.latte {
+    --code-bg: #e6e9ef;
+    --code-fg: #4c4f69;
+    --code-gutter-fg: #9ca0b0;
+    --code-selection: #ccd0da;
+    --code-keyword: #8839ef;
+    --code-string: #40a02b;
+    --code-comment: #7c7f93;
+    --code-number: #fe640b;
+    --code-function: #1e66f5;
+    --code-type: #df8e1d;
+    --code-macro: #d20f39;
+    --code-attribute: #fe640b;
+    --code-operator: #04a5e5;
+    --code-self: #d20f39;
+}
+
+html.frappe {
+    --code-bg: #292c3c;
+    --code-fg: #c6d0f5;
+    --code-gutter-fg: #737994;
+    --code-selection: #414559;
+    --code-keyword: #ca9ee6;
+    --code-string: #a6d189;
+    --code-comment: #949cbb;
+    --code-number: #ef9f76;
+    --code-function: #8caaee;
+    --code-type: #e5c890;
+    --code-macro: #e78284;
+    --code-attribute: #ef9f76;
+    --code-operator: #99d1db;
+    --code-self: #e78284;
+}
+
+html.macchiato {
+    --code-bg: #1e2030;
+    --code-fg: #cad3f5;
+    --code-gutter-fg: #6e738d;
+    --code-selection: #363a4f;
+    --code-keyword: #c6a0f6;
+    --code-string: #a6da95;
+    --code-comment: #939ab7;
+    --code-number: #f5a97f;
+    --code-function: #8aadf4;
+    --code-type: #eed49f;
+    --code-macro: #ed8796;
+    --code-attribute: #f5a97f;
+    --code-operator: #91d7e3;
+    --code-self: #ed8796;
+}
+
+html.mocha {
+    --code-bg: #181825;
+    --code-fg: #cdd6f4;
+    --code-gutter-fg: #6c7086;
+    --code-selection: #313244;
+    --code-keyword: #cba6f7;
+    --code-string: #a6e3a1;
+    --code-comment: #9399b2;
+    --code-number: #fab387;
+    --code-function: #89b4fa;
+    --code-type: #f9e2af;
+    --code-macro: #f38ba8;
+    --code-attribute: #fab387;
+    --code-operator: #89dceb;
+    --code-self: #f38ba8;
+}
