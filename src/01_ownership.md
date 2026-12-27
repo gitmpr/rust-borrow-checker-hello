@@ -56,8 +56,8 @@ fn main() {
 Why: if both `s1` and `s2` owned the same heap buffer, both would try to free it at the
 end of `main`. Rust prevents this "double free" at compile time.
 
-**Fix it** yourself first, then compare with the fix tabs: `clone` makes a second,
-independent String, and `borrow` lends `s1` without moving it (next chapter).
+The fix tabs show two ways out: `clone` makes a second, independent String, and
+`borrow` lends `s1` without moving it (next chapter).
 
 ## Break it: functions take ownership too (E0382)
 

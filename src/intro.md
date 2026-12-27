@@ -1,4 +1,4 @@
-# How to use this playbook
+# How to use this book
 
 Every code block on these pages is a live, editable Rust program.
 
@@ -14,10 +14,10 @@ Each chapter follows the same pattern:
 2. One or more **Break it** blocks. These are meant to fail. Press Run and read the
    error. The heading tells you which error code to expect, and each error code in
    the output links to its full explanation.
-3. **Fix tabs** above each broken block. Try to fix it yourself first, then click a
-   `Fix:` tab. It loads that solution and runs it. `Broken` takes you back, and if
-   you edited the code yourself, a `Mine` tab keeps your attempt so you can flip
-   between it and the official fix.
+3. **Fix tabs** above each broken block. Clicking a `Fix:` tab loads that solution and
+   runs it, and `Broken` takes you back. You can also edit and run the code yourself
+   at any point; your version is kept under a `Mine` tab, so you can switch between
+   it and the fixes.
 
 A tip for reading borrow checker errors: they nearly always point at three places.
 That's where the borrow **starts**, the conflicting **action**, and the **later use** that

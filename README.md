@@ -1,6 +1,6 @@
 # rust-borrow-checker-hello
 
-An interactive playbook for learning the Rust borrow checker, built with
+An interactive book for learning the Rust borrow checker, built with
 [mdBook](https://rust-lang.github.io/mdBook/). Every code block in the book is
 editable in the browser and has a Run button that compiles it on the official Rust
 Playground, so you can read, run, break, and fix code without leaving the page.

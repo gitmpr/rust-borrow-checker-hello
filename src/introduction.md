@@ -85,4 +85,4 @@ fn main() {
 7. [Classic fights](07_classic_fights.md): the errors everyone runs into, and their fixes
 
 The [cheat sheet](cheatsheet.md) collects the rules and every error code in one place.
-Start with [How to use this playbook](intro.md).
+Start with [How to use this book](intro.md).
