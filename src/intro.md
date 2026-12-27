@@ -19,15 +19,6 @@ Each chapter follows the same pattern:
    you edited the code yourself, a `Mine` tab keeps your attempt so you can flip
    between it and the official fix.
 
-Whatever is in the editor is compared with the original broken code. Changed lines
-are tinted, the exact changed characters are underlined, and a diff panel under the
-code shows removed and added lines. The **diff** button in the top bar switches either
-view on or off.
-
-Terms with a dotted underline, like
-<abbr title="A short explanation appears when you hover over, tap, or tab to a term with a dotted underline.">this one</abbr>,
-show a short explanation when you hover over or tap them.
-
 A tip for reading borrow checker errors: they nearly always point at three places.
 That's where the borrow **starts**, the conflicting **action**, and the **later use** that
 keeps the first borrow alive. Find all three before you change anything.
