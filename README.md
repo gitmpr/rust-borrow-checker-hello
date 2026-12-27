@@ -75,4 +75,4 @@ fails the build.
   [catppuccin/mdBook](https://github.com/catppuccin/mdBook) v4.0.0 stylesheet (MIT),
   `theme/palettes.css` holds Rose Pine and Tokyo Night plus code colors for all six,
   and `theme/code-colors.css` applies those to the code editor.
-  `theme/synthwave.css` is a neon theme with glow effects, designed for this book.
+  `theme/synthwave.css` is a neon theme designed for this book.
