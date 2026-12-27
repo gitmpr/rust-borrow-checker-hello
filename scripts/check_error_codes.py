@@ -1,7 +1,11 @@
-"""Verify that every `compile_fail,EXXXX` block in the book fails with that exact code.
+"""Check the book's code blocks beyond what `mdbook test` covers.
 
-Stable rustdoc (and therefore `mdbook test`) checks that such blocks fail to
-compile, but ignores the error code. This script fills that gap.
+1. Every `compile_fail,EXXXX` block fails with that exact error code. Stable
+   rustdoc (and therefore `mdbook test`) checks that such blocks fail to compile,
+   but ignores the error code.
+2. Every `rust,fix` block starts with a `// fix: <label>` line and sits directly
+   after a `compile_fail` block (or after another fix block for the same one),
+   which is what theme/fixes.js expects.
 
 Usage: python3 scripts/check_error_codes.py
 """
@@ -15,6 +19,7 @@ from pathlib import Path
 
 BLOCK = re.compile(r"^```rust,([^\n]*)\n(.*?)^```", re.MULTILINE | re.DOTALL)
 CODE = re.compile(r"E\d{4}")
+FIX_LABEL = re.compile(r"^\s*//\s*fix:\s*\S")
 
 
 def expected_failures(book_dir: Path):
@@ -27,6 +32,23 @@ def expected_failures(book_dir: Path):
             codes = [a for a in attrs if CODE.fullmatch(a)]
             line = text[: match.start()].count("\n") + 1
             yield md, line, codes, match.group(2)
+
+
+def fix_structure_problems(book_dir: Path):
+    for md in sorted(book_dir.glob("*.md")):
+        text = md.read_text()
+        prev_end, prev_kind = None, None
+        for match in BLOCK.finditer(text):
+            attrs = match.group(1).split(",")
+            line = text[: match.start()].count("\n") + 1
+            kind = "fix" if "fix" in attrs else "fail" if "compile_fail" in attrs else "other"
+            if kind == "fix":
+                adjacent = prev_end is not None and not text[prev_end: match.start()].strip()
+                if not adjacent or prev_kind not in ("fail", "fix"):
+                    yield f"{md.name}:{line} fix block is not directly after a compile_fail block"
+                if not FIX_LABEL.match(match.group(2)):
+                    yield f"{md.name}:{line} fix block does not start with '// fix: <label>'"
+            prev_end, prev_kind = match.end(), kind
 
 
 def emitted_codes(source: str, workdir: Path) -> set[str]:
@@ -58,6 +80,9 @@ def main() -> int:
             status = "ok  " if expected and not missing else "FAIL"
             failures += status == "FAIL"
             print(f"{status} {md.name}:{line} expected {expected or 'a code'} got {sorted(got)}")
+    for problem in fix_structure_problems(book_dir):
+        failures += 1
+        print(f"FAIL {problem}")
     print(f"\n{failures} failure(s)")
     return 1 if failures else 0
 

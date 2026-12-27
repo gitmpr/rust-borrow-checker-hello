@@ -6,7 +6,9 @@ editable in the browser and has a Run button that compiles it on the official Ru
 Playground, so you can read, run, break, and fix code without leaving the page.
 
 Each chapter shows a working program, then one or more "Break it" blocks that
-fail with a specific compiler error, then a "Fix it" challenge.
+fail with a specific compiler error. Fix tabs above each broken block load a
+solution and run it, and the change against the broken code is highlighted in the
+editor and in a diff panel.
 
 ## Usage
 
@@ -33,11 +35,26 @@ Plus a cheat sheet of the rules and error codes.
 
 ```sh
 mdbook test                          # working blocks compile, compile_fail blocks fail
-python3 scripts/check_error_codes.py # compile_fail blocks fail with the stated error code
+python3 scripts/check_error_codes.py # stated error codes, and fix block placement/labels
 ```
 
 Stable rustdoc ignores the error code in `compile_fail,E0502`, which is why the
 second check exists.
+
+## Writing a fix
+
+Put a `rust,fix` block directly after a `compile_fail` block. The first line is the
+tab label, and it is removed from the code shown:
+
+````markdown
+```rust,fix
+// fix: clone
+fn main() { /* fixed code */ }
+```
+````
+
+`mdbook test` compiles every fix, so a fix that doesn't actually fix the error
+fails the build.
 
 ## Theme tweaks
 
@@ -46,3 +63,7 @@ second check exists.
   in a terminal, and links error codes to their documentation. The Playground API only
   returns plain text ([rust-playground#900](https://github.com/rust-lang/rust-playground/issues/900)),
   so the colors are recreated client side.
+- `theme/fixes.js` / `theme/fixes.css` turn `rust,fix` blocks into tabs, with in-editor
+  change highlights and a diff panel; the `diff` button in the top bar toggles each.
+- `theme/tooltips.js` / `theme/tooltips.css` turn `<abbr title="...">` into styled
+  tooltips that also work on tap and with the keyboard.
