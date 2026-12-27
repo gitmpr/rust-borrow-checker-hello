@@ -77,6 +77,9 @@ fn main() {
 
 ## Break it: forgetting `mut` on the binding (E0596)
 
+As chapter 1 showed, only a `mut` binding can be changed, and that includes lending
+it out as `&mut`:
+
 ```rust,editable,compile_fail,E0596
 fn main() {
     let s = String::from("hello");

@@ -102,3 +102,71 @@ fn main() {
 
 The `give it back` fix works, but threading ownership in and out of every function
 gets clumsy fast. That is exactly the problem borrowing solves.
+
+## Mutability is opt-in
+
+Bindings are immutable by default. Once `let x = 5;` has run, `x` stays `5`. To change
+a value after creating it, declare the binding with `let mut`:
+
+```rust,editable
+fn main() {
+    let mut count = 0;
+    count += 1;
+    println!("count = {count}");
+
+    let mut greeting = String::from("hello");
+    greeting.push_str(", world");
+    println!("{greeting}");
+}
+```
+
+## Break it: changing an immutable binding (E0384)
+
+```rust,editable,compile_fail,E0384
+fn main() {
+    let x = 5;
+    x = x + 1;
+    println!("x = {x}");
+}
+```
+
+```rust,fix
+// fix: add mut
+fn main() {
+    let mut x = 5;
+    x = x + 1;
+    println!("x = {x}");
+}
+```
+
+```rust,fix
+// fix: shadow with let
+fn main() {
+    let x = 5;
+    let x = x + 1;
+    println!("x = {x}");
+}
+```
+
+The two fixes are different things. `mut` changes the existing variable. Writing
+`let x` again is called **shadowing**: it creates a new variable that happens to have
+the same name, and the old one simply can't be reached anymore.
+
+## `mut` belongs to the binding, not the value
+
+Whether something can change is decided by whoever owns it. Move a value into a
+`mut` binding and the new owner can change it, even though the old binding couldn't:
+
+```rust,editable
+fn main() {
+    let s = String::from("hello"); // s cannot change it
+    let mut t = s;                 // move: t is the owner now
+    t.push_str(" world");          // and t chose to be mutable
+    println!("{t}");
+}
+```
+
+Keep `let mut x` (a binding you can change) apart from `&mut x` (a mutable borrow,
+chapter 3). They are related, though: a method like `push_str` takes a mutable borrow
+behind the scenes, so calling it on a binding without `mut` fails with E0596 ("cannot
+borrow as mutable") rather than E0384.

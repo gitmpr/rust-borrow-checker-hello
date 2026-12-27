@@ -14,6 +14,7 @@
 | Code  | Meaning | Usual fix |
 |-------|---------|-----------|
 | E0382 | Use of a moved value | Borrow (`&x`) instead, or `.clone()` |
+| E0384 | Assigning twice to an immutable binding | Declare it `let mut`, or shadow it with a new `let` |
 | E0499 | Two `&mut` at once | Finish with the first before taking the second; `split_at_mut` |
 | E0502 | `&` and `&mut` overlap | Reorder so the shared borrow's last use comes first |
 | E0596 | Mutating through `&` or a non-`mut` binding | Use `&mut`, add `mut` to the `let` |
