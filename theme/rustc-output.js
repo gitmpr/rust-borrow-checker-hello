@@ -89,7 +89,9 @@
     }
 
     function render(block) {
-        const text = block.textContent;
+        // mdBook assigns `innerText`, which stores newlines as <br> elements.
+        // `textContent` drops those, so read back through `innerText`.
+        const text = block.innerText ?? block.textContent;
         if (block.dataset.rustcRendered === text) return;
         if (!/^(error|warning)(\[E\d{4}\])?:/m.test(text)) return;
         const state = { runs: [] };
