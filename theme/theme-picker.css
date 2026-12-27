@@ -1,0 +1,27 @@
+/* Group the theme menu into light and dark themes. The headings are drawn on the
+   first item of each group so the menu keeps one button per item, which mdBook's
+   arrow-key navigation relies on. Order is set in theme/index.hbs. */
+
+.theme-popup li:has(> #mdbook-theme-light)::before,
+.theme-popup li:has(> #mdbook-theme-coal)::before {
+    display: block;
+    padding: 0.5em 1em 0.2em;
+    font-size: 0.75em;
+    font-weight: bold;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--icons);
+}
+
+.theme-popup li:has(> #mdbook-theme-light)::before {
+    content: "Light";
+}
+
+.theme-popup li:has(> #mdbook-theme-coal)::before {
+    content: "Dark";
+}
+
+.theme-popup li:has(> #mdbook-theme-light),
+.theme-popup li:has(> #mdbook-theme-coal) {
+    border-top: 1px solid var(--theme-popup-border);
+}
