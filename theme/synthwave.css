@@ -1,0 +1,118 @@
+/* Synthwave: a high-contrast neon theme in the spirit of Synthwave '84 and
+   Fluoromachine. Page and code colors, plus a light neon glow on headings and key
+   code tokens. Code colors feed code-colors.css like the other added themes. */
+
+html.synthwave {
+    --sw-pink: #ff2a95;
+    --sw-cyan: #00f0ff;
+    --sw-yellow: #fee440;
+    --sw-orange: #ff8b39;
+    --sw-green: #72f1b8;
+    --sw-purple: #c792ff;
+    --sw-red: #fe4450;
+
+    --bg: #1a1029;
+    --fg: #f3e9ff;
+    --sidebar-bg: #140b22;
+    --sidebar-fg: #e6d9ff;
+    --sidebar-non-existant: #7a68a6;
+    --sidebar-active: var(--sw-pink);
+    --sidebar-spacer: #2a1a45;
+    --scrollbar: #4b2d7a;
+    --icons: #9a86c2;
+    --icons-hover: var(--sw-cyan);
+    --links: var(--sw-cyan);
+    --inline-code-color: var(--sw-yellow);
+    --theme-popup-bg: #140b22;
+    --theme-popup-border: #4b2d7a;
+    --theme-hover: #2a1a45;
+    --quote-bg: #140b22;
+    --quote-border: #4b2d7a;
+    --table-border-color: #2a1a45;
+    --table-header-bg: #140b22;
+    --table-alternate-bg: #1f1433;
+    --searchbar-border-color: #4b2d7a;
+    --searchbar-bg: #140b22;
+    --searchbar-fg: #f3e9ff;
+    --searchbar-shadow-color: #000000;
+    --searchresults-header-fg: #f3e9ff;
+    --searchresults-border-color: #4b2d7a;
+    --searchresults-li-bg: #1a1029;
+    --sidebar-header-border-color: var(--sw-pink);
+    --search-mark-bg: var(--sw-orange);
+    --warning-border: var(--sw-orange);
+    --color-scheme: dark;
+    --copy-button-filter: invert(85%);
+    --copy-button-filter-hover: invert(95%);
+    --blockquote-note-color: var(--sw-cyan);
+    --blockquote-tip-color: var(--sw-green);
+    --blockquote-important-color: var(--sw-purple);
+    --blockquote-warning-color: var(--sw-yellow);
+    --blockquote-caution-color: var(--sw-red);
+
+    --code-bg: #120a1f;
+    --code-fg: #f3e9ff;
+    --code-gutter-fg: #6e5a9c;
+    --code-selection: #3d2466;
+    --code-keyword: var(--sw-pink);
+    --code-string: var(--sw-yellow);
+    --code-comment: #8a76b8;
+    --code-number: var(--sw-orange);
+    --code-function: var(--sw-cyan);
+    --code-type: var(--sw-purple);
+    --code-macro: var(--sw-green);
+    --code-attribute: var(--sw-orange);
+    --code-operator: #7de3ff;
+    --code-self: var(--sw-red);
+
+    --sw-glow-pink: 0 0 2px #ff2a95cc, 0 0 10px #ff2a9566;
+    --sw-glow-cyan: 0 0 2px #00f0ffcc, 0 0 10px #00f0ff55;
+    --sw-glow-yellow: 0 0 2px #fee440aa, 0 0 8px #fee44044;
+}
+
+/* A faint sunset glow behind the page. */
+html.synthwave body {
+    background:
+        radial-gradient(ellipse 90% 45% at 50% 105%, #ff2a9526, transparent 70%),
+        radial-gradient(ellipse 70% 40% at 85% -10%, #00f0ff14, transparent 70%),
+        var(--bg);
+    background-attachment: fixed;
+}
+
+html.synthwave .content :is(h1, h2) {
+    color: #ffe3f3;
+    text-shadow: var(--sw-glow-pink);
+}
+
+html.synthwave .content :is(h3, h4) {
+    text-shadow: var(--sw-glow-cyan);
+}
+
+html.synthwave .menu-title {
+    color: var(--sw-pink);
+    text-shadow: var(--sw-glow-pink);
+}
+
+/* Neon on the tokens that carry the structure; the rest stays plain for legibility. */
+html.synthwave .ace_editor .ace_keyword:not(.ace_operator) {
+    text-shadow: var(--sw-glow-pink);
+}
+
+html.synthwave .ace_editor .ace_entity.ace_name.ace_function {
+    text-shadow: var(--sw-glow-cyan);
+}
+
+html.synthwave .ace_editor .ace_string {
+    text-shadow: var(--sw-glow-yellow);
+}
+
+html.synthwave .fix-tabs button.active {
+    border-color: var(--sw-pink);
+    color: var(--sw-pink);
+    text-shadow: var(--sw-glow-pink);
+    box-shadow: 0 0 8px #ff2a9555;
+}
+
+html.synthwave pre > code.result .rustc-error {
+    text-shadow: 0 0 6px #ff6b6b66;
+}

@@ -5,107 +5,107 @@
 
 /* ---------- Ace editor (all editable blocks) ---------- */
 
-:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight) .ace_editor {
+:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight, html.synthwave) .ace_editor {
     background: var(--code-bg);
     color: var(--code-fg);
 }
 
-:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight) .ace_editor .ace_gutter {
+:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight, html.synthwave) .ace_editor .ace_gutter {
     background: var(--code-bg);
     color: var(--code-gutter-fg);
 }
 
-:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight) .ace_editor .ace_cursor {
+:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight, html.synthwave) .ace_editor .ace_cursor {
     color: var(--code-fg);
 }
 
-:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight) .ace_editor .ace_marker-layer .ace_selection {
+:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight, html.synthwave) .ace_editor .ace_marker-layer .ace_selection {
     background: var(--code-selection);
 }
 
-:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight) .ace_editor .ace_marker-layer .ace_selected-word,
-:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight) .ace_editor .ace_marker-layer .ace_bracket {
+:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight, html.synthwave) .ace_editor .ace_marker-layer .ace_selected-word,
+:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight, html.synthwave) .ace_editor .ace_marker-layer .ace_bracket {
     border: 1px solid var(--code-selection);
     background: transparent;
 }
 
-:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight) .ace_editor .ace_indent-guide {
+:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight, html.synthwave) .ace_editor .ace_indent-guide {
     background: none;
     box-shadow: inset 1px 0 0 var(--code-selection);
 }
 
-:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight) .ace_editor .ace_keyword {
+:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight, html.synthwave) .ace_editor .ace_keyword {
     color: var(--code-keyword);
 }
 
-:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight) .ace_editor .ace_keyword.ace_operator,
-:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight) .ace_editor .ace_punctuation,
-:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight) .ace_editor .ace_paren {
+:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight, html.synthwave) .ace_editor .ace_keyword.ace_operator,
+:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight, html.synthwave) .ace_editor .ace_punctuation,
+:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight, html.synthwave) .ace_editor .ace_paren {
     color: var(--code-operator);
 }
 
-:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight) .ace_editor .ace_string {
+:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight, html.synthwave) .ace_editor .ace_string {
     color: var(--code-string);
 }
 
-:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight) .ace_editor .ace_comment {
+:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight, html.synthwave) .ace_editor .ace_comment {
     color: var(--code-comment);
     font-style: italic;
 }
 
-:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight) .ace_editor .ace_constant {
+:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight, html.synthwave) .ace_editor .ace_constant {
     color: var(--code-number);
 }
 
-:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight) .ace_editor .ace_entity.ace_name.ace_function {
+:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight, html.synthwave) .ace_editor .ace_entity.ace_name.ace_function {
     color: var(--code-function);
 }
 
-:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight) .ace_editor .ace_storage.ace_type {
+:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight, html.synthwave) .ace_editor .ace_storage.ace_type {
     color: var(--code-type);
 }
 
-:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight) .ace_editor .ace_support.ace_constant {
+:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight, html.synthwave) .ace_editor .ace_support.ace_constant {
     color: var(--code-macro);
 }
 
-:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight) .ace_editor .ace_meta.ace_preprocessor {
+:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight, html.synthwave) .ace_editor .ace_meta.ace_preprocessor {
     color: var(--code-attribute);
 }
 
-:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight) .ace_editor .ace_variable.ace_language {
+:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight, html.synthwave) .ace_editor .ace_variable.ace_language {
     color: var(--code-self);
 }
 
-:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight) .ace_editor .ace_gutter-active-line.ace_gutter-cell {
+:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight, html.synthwave) .ace_editor .ace_gutter-active-line.ace_gutter-cell {
     background: var(--code-bg);
     color: var(--code-fg);
 }
 
 /* ---------- Playground output and read-only blocks ---------- */
 
-:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight) pre > code.hljs {
+:is(html.latte, html.frappe, html.macchiato, html.mocha, html.rosepine, html.tokyonight, html.synthwave) pre > code.hljs {
     background: var(--code-bg);
     color: var(--code-fg);
 }
 
-:is(html.rosepine, html.tokyonight) .hljs-keyword { color: var(--code-keyword); }
-:is(html.rosepine, html.tokyonight) .hljs-string { color: var(--code-string); }
-:is(html.rosepine, html.tokyonight) .hljs-comment { color: var(--code-comment); font-style: italic; }
-:is(html.rosepine, html.tokyonight) :is(.hljs-number, .hljs-literal) { color: var(--code-number); }
-:is(html.rosepine, html.tokyonight) .hljs-title.function_ { color: var(--code-function); }
-:is(html.rosepine, html.tokyonight) :is(.hljs-type, .hljs-title.class_) { color: var(--code-type); }
-:is(html.rosepine, html.tokyonight) .hljs-built_in { color: var(--code-macro); }
-:is(html.rosepine, html.tokyonight) .hljs-meta { color: var(--code-attribute); }
-:is(html.rosepine, html.tokyonight) .hljs-operator { color: var(--code-operator); }
-:is(html.rosepine, html.tokyonight) .hljs-variable.language_ { color: var(--code-self); }
+:is(html.rosepine, html.tokyonight, html.synthwave) .hljs-keyword { color: var(--code-keyword); }
+:is(html.rosepine, html.tokyonight, html.synthwave) .hljs-string { color: var(--code-string); }
+:is(html.rosepine, html.tokyonight, html.synthwave) .hljs-comment { color: var(--code-comment); font-style: italic; }
+:is(html.rosepine, html.tokyonight, html.synthwave) :is(.hljs-number, .hljs-literal) { color: var(--code-number); }
+:is(html.rosepine, html.tokyonight, html.synthwave) .hljs-title.function_ { color: var(--code-function); }
+:is(html.rosepine, html.tokyonight, html.synthwave) :is(.hljs-type, .hljs-title.class_) { color: var(--code-type); }
+:is(html.rosepine, html.tokyonight, html.synthwave) .hljs-built_in { color: var(--code-macro); }
+:is(html.rosepine, html.tokyonight, html.synthwave) .hljs-meta { color: var(--code-attribute); }
+:is(html.rosepine, html.tokyonight, html.synthwave) .hljs-operator { color: var(--code-operator); }
+:is(html.rosepine, html.tokyonight, html.synthwave) .hljs-variable.language_ { color: var(--code-self); }
 
 /* Inline code (mdBook gives it the hljs class, so the light stylesheet would apply). */
-:is(html.rosepine, html.tokyonight) code {
+:is(html.rosepine, html.tokyonight, html.synthwave) code {
     background: var(--code-bg);
     color: var(--inline-code-color);
 }
 
-:is(html.rosepine, html.tokyonight) a code {
+:is(html.rosepine, html.tokyonight, html.synthwave) a code {
     color: var(--links);
 }
